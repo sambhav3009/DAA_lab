@@ -1,32 +1,22 @@
-#include <bits/stdc++.h>
+#include<bits/stdc++.h>
 using namespace std;
 
-bool canDivide(vector<int>& A, int M, int maxOR) {
-    int cnt = 1, currOR = 0;
-    for (int x : A) {
-        if ((currOR | x) <= maxOR)
-            currOR |= x;
-        else {
-            cnt++;
-            currOR = x;
-        }
-    }
-    return cnt <= M;
+int binarySearch(int arr[], int l, int r, int target) {
+    if (l > r) return -1;
+    int mid = l + (r - l) / 2;
+    if (arr[mid] == target) return mid;
+    if (arr[mid] > target)
+        return binarySearch(arr, l, mid - 1, target);
+    return binarySearch(arr, mid + 1, r, target);
 }
 
 int main() {
-    int N, M;
-    cin >> N >> M;
-    vector<int> A(N);
-    for (int& x : A) cin >> x;
+    int arr[] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};
+    int n = 10, target = 23;
 
-    int lo = 0, hi = (1 << 30), ans = hi;
-    while (lo <= hi) {
-        int mid = (lo + hi) / 2;
-        if (canDivide(A, M, mid)) {
-            ans = mid;
-            hi = mid - 1;
-        } else lo = mid + 1;
-    }
-    cout << ans;
+    int idx = binarySearch(arr, 0, n - 1, target);
+    if (idx != -1)
+        cout << "Element found at index " << idx << endl;
+    else
+        cout << "Element not found" << endl;
 }
